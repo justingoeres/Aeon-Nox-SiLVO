@@ -187,7 +187,7 @@
 						<!-- Leave a space for the "unwatched" glyph/icon -->
 						<width>335</width>
 						<height>47</height>
-						<texture>black.png</texture>
+						<texture>colors/black.png</texture>
 						<bordersize>2</bordersize>
 						<colordiffuse>88ffffff</colordiffuse>
 					</control>
@@ -357,7 +357,7 @@
 							<!-- doesn't overlap the blue "selection box" -->
 							<width>349</width>  <!-- 341 -->
 							<height>53</height> <!-- 45 -->
-							<texture>black.png</texture>
+							<texture>colors/black.png</texture>
 							<bordersize>8</bordersize>
 							<colordiffuse>88ffffff</colordiffuse>
 						</control>
