@@ -65,7 +65,9 @@ Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo
   - **F6** = `UpdateLocalAddons`.
 - **Kodi settings changed:**
   - Skin setting `Home.Hide` = on.
-  - `debug.screenshotpath` = `~parents/kodi-backups/shots/`.
+  - `debug.screenshotpath` = `~parents/kodi-backups/shots/` (kept on purpose, decided 2026-12-08).
+    Kodi ships it empty and opens a folder picker on the first screenshot. Setting it lets
+    JSON-RPC `Input.ExecuteAction {"action":"screenshot"}` capture silently for verification.
   - The web server is on, port 8080, **no authentication**.
 - **Generated file:** `16x9/script-skinviewtypes-includes.xml` is rewritten by
   script.skinvariables, and hidden with `git update-index --skip-worktree` in the live
