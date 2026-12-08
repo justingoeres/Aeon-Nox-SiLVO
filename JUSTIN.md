@@ -59,7 +59,7 @@ Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo
   - `mainmenu.DATA.xml`: the item, `PlayMedia(plugin://…Random%2F)`.
   - `skin.aeon.nox.silvo.properties`: the background (labelID `random`, same folder as
     SEXYTIMES).
-  - Both are keyed by skin id, so they need migrating in step 1b below.
+  - Both are keyed by skin id (`skin.aeon.nox.silvo`), so keep that id.
 - **Keymap:** `userdata/keymaps/global.xml`.
   - `\` toggles fullscreen.
   - **F5** = `ReloadSkin()`.
@@ -99,20 +99,14 @@ Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo
 
 ## Open items
 
-1. **1b: give the fork its own add-on id** (`skin.aeon.nox.silvo.justin`).
-   - **Today:** the fork reuses upstream's id with a fake higher version (`9.99.4`). That
-     only works because `Addons33.db.update_rules` pins `skin.aeon.nox.silvo` against
-     auto-update. If the pin is cleared, the repo's 10.0.x install wins and every
-     customization disappears.
-   - **Migration:** copy the skin's `settings.xml` and the skinshortcuts `.properties` to the
-     new id, then restart Kodi.
-2. **1c: Kodi 22 upgrade.**
+1. **1c: Kodi 22 upgrade.**
    - **Trigger:** when Piers goes final, `brew upgrade --cask kodi`.
    - **Port:** branch from the skin's `v11.0.0` tag and cherry-pick the `justin/omega-durable`
-     commits. Conflicts can only occur in the upstream files listed above.
-3. **SSH key.** Remove `justin`'s key from `~parents/.ssh/authorized_keys` when the skin work
+     commits. Conflicts can only occur in the upstream files listed above. Keep
+     `addon.xml` at version `99.x` (see Decisions).
+2. **SSH key.** Remove `justin`'s key from `~parents/.ssh/authorized_keys` when the skin work
    is done.
-4. **Merge.** Merging `justin/omega-durable` into `justin/omega` is Justin's call.
+3. **Merge.** Merging `justin/omega-durable` into `justin/omega` is Justin's call.
 
 ## Decisions
 
@@ -124,4 +118,11 @@ Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo
   instead, and the menu item is plain "RANDOM".
 - **No "Enter plays random" on the folder:** Kodi 21 ignores a skin's `<onclick>` on media
   lists (`CGUIBaseContainer::OnClick`), so the button below the wall is the substitute.
+- **Fork keeps upstream's add-on id, at version `99.0.0`** (decided 2026-12-08, instead of
+  step 1b's rename to `skin.aeon.nox.silvo.justin`). With the shared id, Kodi would offer
+  the official repo's release (10.0.3) as an "update" over a lower-numbered fork. At 99.0.0
+  no real release is ever newer, so no settings migration is needed. The update pin in
+  `Addons33.db.update_rules` stays as a second layer. The only thing given up is running
+  stock and fork side by side; git rollback covers that. The 2024 rename attempt is
+  archived on branch `archive/nexus-id-rename-stash`.
 - **Kodi version:** stay on 21.3 (latest stable, checked 2026-12-07) until Piers is final.
