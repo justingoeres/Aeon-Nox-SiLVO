@@ -6,7 +6,7 @@ Kodi login screen (not autologin; `userdata/profiles/parents/`). Kodi often runs
 layouts are judged at window size.
 
 Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo-justin/`, a slim
-(blobless, single-branch) clone of `justingoeres/Aeon-Nox-SiLVO`, branch `justin/omega-durable`.
+(blobless, single-branch) clone of `justingoeres/Aeon-Nox-SiLVO`, branch `justin/omega` (`justin/omega-durable` was merged into it 2026-12-08).
 
 - **Base:** upstream tag `v10.0.2`.
 - **Upstream remote:** `MikeSiLVO/skin.aeon.nox.silvo` (renamed from `mikesilvo164/Aeon-Nox-SiLVO`).
@@ -95,18 +95,18 @@ Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo
     `~parents/kodi-backups/shots/`.
 - **Add-on changes:** rsync into `addons/`, press F6, then `Addons.SetAddonEnabled` if the
   add-on is new.
-- **Rollback:** in the live checkout, `git switch justin/omega`, then F5.
+- **Rollback:** in the live checkout, `git checkout d8ee8323` (the pre-2026-12-08 fork; `e71a06644^1`), then F5.
+  Return with `git switch justin/omega`.
 
 ## Open items
 
 1. **1c: Kodi 22 upgrade.**
    - **Trigger:** when Piers goes final, `brew upgrade --cask kodi`.
-   - **Port:** branch from the skin's `v11.0.0` tag and cherry-pick the `justin/omega-durable`
+   - **Port:** branch from the skin's `v11.0.0` tag and cherry-pick the `d8ee8323..justin/omega` (non-merge)
      commits. Conflicts can only occur in the upstream files listed above. Keep
      `addon.xml` at version `99.x` (see Decisions).
 2. **SSH key.** Remove `justin`'s key from `~parents/.ssh/authorized_keys` when the skin work
    is done.
-3. **Merge.** Merging `justin/omega-durable` into `justin/omega` is Justin's call.
 
 ## Decisions
 
