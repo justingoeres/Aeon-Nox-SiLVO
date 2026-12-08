@@ -29,7 +29,7 @@
 			<top>1012</top>
 			<visible>Control.IsVisible(500) + $EXP[Justin_PlayRandomHere]</visible>
 			<control type="button" id="5190">
-				<width>360</width>
+				<width>440</width>
 				<height>64</height>
 				<texturenofocus colordiffuse="88ffffff">colors/black.png</texturenofocus>
 				<texturefocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturefocus>
@@ -38,7 +38,7 @@
 				<focusedcolor>white</focusedcolor>
 				<align>center</align>
 				<aligny>center</aligny>
-				<textoffsetx>30</textoffsetx>
+				<textoffsetx>20</textoffsetx>
 				<label>     Play Random</label>
 				<onup>500</onup>
 				<onclick>PlayMedia("plugin://plugin.video.justin.random/?path=%2FUsers%2Fparents%2FDocuments%2FKodi%20Media%2Fmovies%2FRandom%2F")</onclick>
