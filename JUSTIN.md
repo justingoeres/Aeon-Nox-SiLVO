@@ -131,9 +131,12 @@ can fix is *how big and how scattered* the fork is, and how it's installed.
 2. ✅ 1a: badge moved to `Includes_Justin.xml`; `View_500_Icons.xml` = upstream + 2 include lines.
    Dropped a dead copy in the genres layout and a double-drawn filename bar on the focused
    tile (that bar is now lighter, as upstream intends). **Needs TV check.**
-3. ✅ Objective 2 built: `custom_1190_JustinRuntime.xml` + 2 timers in `Timers.xml` + scope
-   expression. **Needs TV check:** shows on start and resume, once per file, top-left, fades
-   after 6s. Only for files under `/Documents/Kodi Media/`.
+3. ✅ Objective 2 done and verified on screen 2026-12-08: full-width top banner
+   (`custom_1190_JustinRuntime.xml`) styled like the seek bar. "Length" left, "Ends at" right,
+   theme-colored times, font16_title. 2 timers in `Timers.xml` (once per file, re-arms on stop),
+   scope expression in `Includes_Justin.xml` (files under `/Documents/Kodi Media/`).
+   Dev loop: `~justin/Projects/kodi/bin/deploy.sh` (bundle → parents checkout → F5 =
+   `ReloadSkin()` via JSON-RPC).
 4. ⏳ 1b id rename + settings migration. Verify settings and menus survive.
 5. ⏳ 1c script, first real use = port to skin v11 when Kodi 22 Piers is final.
 
