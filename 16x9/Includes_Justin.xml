@@ -9,7 +9,47 @@
 		Which playback gets the runtime toast (custom_1190_JustinRuntime.xml).
 		Matches the "Kodi Media" source; widen or narrow by editing this one line.
 	-->
-	<expression name="Justin_RuntimeToastScope">String.Contains(Player.FolderPath,/Documents/Kodi Media/)</expression>
+	<expression name="Justin_RuntimeToastScope">String.Contains(Player.FolderPath,/Documents/Kodi Media/) | String.StartsWith(Player.FilenameAndPath,plugin://plugin.video.justin.random/)</expression>
+
+	<!--
+		Play Random button under the Video Wall (View_500), shown only in the folder below.
+		Press down from the bottom row to reach it. Plays via plugin.video.justin.random (separate add-on).
+	-->
+	<expression name="Justin_PlayRandomHere">String.IsEqual(Container.FolderPath,/Users/parents/Documents/Kodi Media/movies/)</expression>
+	<include name="Justin_PlayRandomDown">
+		<ondown condition="$EXP[Justin_PlayRandomHere]">5190</ondown>
+		<ondown condition="!$EXP[Justin_PlayRandomHere]">500</ondown>
+	</include>
+	<include name="Justin_PlayRandomButton">
+		<control type="group">
+			<left>1440</left>
+			<top>1012</top>
+			<visible>Control.IsVisible(500) + $EXP[Justin_PlayRandomHere]</visible>
+			<control type="button" id="5190">
+				<width>360</width>
+				<height>64</height>
+				<texturenofocus colordiffuse="88ffffff">colors/black.png</texturenofocus>
+				<texturefocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturefocus>
+				<font>font14_title</font>
+				<textcolor>grey</textcolor>
+				<focusedcolor>white</focusedcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>30</textoffsetx>
+				<label>     Play Random</label>
+				<onup>500</onup>
+				<onclick>PlayMedia("plugin://plugin.video.justin.random/?path=%2FUsers%2Fparents%2FDocuments%2FKodi%20Media%2Fmovies%2FRandom%2F")</onclick>
+			</control>
+			<control type="image">
+				<left>56</left>
+				<top>14</top>
+				<width>36</width>
+				<height>36</height>
+				<texture>osd/buttons/play.png</texture>
+				<colordiffuse>white</colordiffuse>
+			</control>
+		</control>
+	</include>
 
 	<!--
 		Duration badge for the Icons/Video Wall view (View_500): a translucent bar across the

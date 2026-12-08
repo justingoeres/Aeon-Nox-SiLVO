@@ -30,7 +30,7 @@
 				<onleft>SetFocus(9050)</onleft>
 				<onright>50060</onright>
 				<onup>500</onup>
-				<ondown>500</ondown>
+				<include>Justin_PlayRandomDown</include>
 				<pagecontrol>50060</pagecontrol>
 				<preloaditems>2</preloaditems>
 				<scrolltime tween="quadratic" easing="out">300</scrolltime>
@@ -317,6 +317,7 @@
 					</control>
 				</focusedlayout>
 			</control>
+			<include>Justin_PlayRandomButton</include>
 			<control type="scrollbar" id="50060">
 				<left>1801</left>
 				<top>179</top>
