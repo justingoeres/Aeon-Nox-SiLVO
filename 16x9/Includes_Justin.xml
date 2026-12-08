@@ -25,7 +25,7 @@
 		<param name="textcolor" default="grey2" />
 		<definition>
 			<control type="group">
-				<visible>!ListItem.IsFolder</visible>
+				<visible>!ListItem.IsFolder + !String.IsEmpty(ListItem.Duration)</visible>
 				<control type="image">
 					<width>420</width>
 					<height>$PARAM[barheight]</height>
