@@ -18,34 +18,63 @@
 			<animation type="WindowClose" reversible="false">
 				<effect type="fade" start="100" end="0" time="900" tween="sine" easing="in" />
 			</animation>
+			<!-- 160px texture, 130 visible: solid 0-98 behind the text, soft 32px edge below. -->
 			<control type="image">
-				<top>-60</top>
+				<top>-30</top>
 				<width>100%</width>
 				<height>160</height>
 				<texture border="1,32,1,1" flipy="true">bottombar.png</texture>
 			</control>
-			<control type="label">
-				<left>30</left>
+			<!-- Captions grey, values in the theme color (same var as the home screen clock). -->
+			<control type="grouplist">
+				<left>45</left>
 				<width>900</width>
-				<height>68</height>
-				<font>font14_title</font>
-				<textoffsetx>15</textoffsetx>
-				<aligny>center</aligny>
-				<textcolor>grey</textcolor>
-				<shadowcolor>shadow</shadowcolor>
-				<label>Length  [COLOR white]$INFO[Player.Duration][/COLOR]</label>
+				<height>90</height>
+				<orientation>horizontal</orientation>
+				<itemgap>14</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="label">
+					<width>auto</width>
+					<height>90</height>
+					<font>font16_title</font>
+					<textcolor>grey</textcolor>
+					<shadowcolor>shadow</shadowcolor>
+					<label>Length</label>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>90</height>
+					<font>font16_title</font>
+					<textcolor>$VAR[ThemeHomeLabelColor]</textcolor>
+					<shadowcolor>shadow</shadowcolor>
+					<label>$INFO[Player.Duration]</label>
+				</control>
 			</control>
-			<control type="label">
-				<left>990</left>
+			<control type="grouplist">
+				<left>975</left>
 				<width>900</width>
-				<height>68</height>
-				<font>font14_title</font>
-				<textoffsetx>15</textoffsetx>
+				<height>90</height>
+				<orientation>horizontal</orientation>
 				<align>right</align>
-				<aligny>center</aligny>
-				<textcolor>grey</textcolor>
-				<shadowcolor>shadow</shadowcolor>
-				<label>$INFO[Player.FinishTime,$LOCALIZE[31393]  [COLOR white],[/COLOR]]</label>
+				<itemgap>14</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<visible>!String.IsEmpty(Player.FinishTime)</visible>
+				<control type="label">
+					<width>auto</width>
+					<height>90</height>
+					<font>font16_title</font>
+					<textcolor>grey</textcolor>
+					<shadowcolor>shadow</shadowcolor>
+					<label>$LOCALIZE[31393]</label>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>90</height>
+					<font>font16_title</font>
+					<textcolor>$VAR[ThemeHomeLabelColor]</textcolor>
+					<shadowcolor>shadow</shadowcolor>
+					<label>$INFO[Player.FinishTime]</label>
+				</control>
 			</control>
 		</control>
 	</controls>
