@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Justin's additions to Aeon Nox: SiLVO.
+	Everything custom lives here so upstream merges only touch one-line include calls.
+	See JUSTIN.md at the repo root.
+-->
+<includes>
+	<!--
+		Duration badge for the Icons/Video Wall view (View_500): a translucent bar across the
+		top of a file tile showing its length. Hidden on folders.
+		Include it just before the layout's $VAR[OverlayVar] image so the watched icon stays on top.
+		  bordersize: match the tile's border (2 unfocused, 8 focused)
+		  barheight:  bar height including the border
+		  textcolor:  label color (grey2 unfocused, white focused)
+	-->
+	<include name="Justin_DurationBadge">
+		<param name="bordersize" default="2" />
+		<param name="barheight" default="47" />
+		<param name="textcolor" default="grey2" />
+		<definition>
+			<control type="group">
+				<visible>!ListItem.IsFolder</visible>
+				<control type="image">
+					<width>420</width>
+					<height>$PARAM[barheight]</height>
+					<texture>colors/black.png</texture>
+					<bordersize>$PARAM[bordersize]</bordersize>
+					<colordiffuse>88ffffff</colordiffuse>
+				</control>
+				<control type="label">
+					<top>5</top>
+					<width>420</width>
+					<height>35</height>
+					<font>font13</font>
+					<align>left</align>
+					<textoffsetx>15</textoffsetx>
+					<textcolor>$PARAM[textcolor]</textcolor>
+					<label>$INFO[ListItem.Duration] min</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+</includes>
