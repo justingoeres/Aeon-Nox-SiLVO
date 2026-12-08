@@ -23,13 +23,14 @@
 	</include>
 	<include name="Justin_PlayRandomButton">
 		<!-- Bottom info strip, left side under the folder title (strip starts at x=90, y=935).
-		     Coordinates are inside VideoIcons' top=-19 group. -->
+		     Included from MyVideoNav.xml AFTER gradient_floor.png, which would otherwise dim it.
+		     Coordinates are inside that file's top=-30 group. -->
 		<control type="group">
 			<left>90</left>
-			<top>1012</top>
+			<top>1023</top>
 			<visible>Control.IsVisible(500) + $EXP[Justin_PlayRandomHere]</visible>
 			<control type="button" id="5190">
-				<width>340</width>
+				<width>400</width>
 				<height>64</height>
 				<texturenofocus colordiffuse="88ffffff">colors/black.png</texturenofocus>
 				<texturefocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturefocus>

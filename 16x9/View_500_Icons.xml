@@ -317,7 +317,6 @@
 					</control>
 				</focusedlayout>
 			</control>
-			<include>Justin_PlayRandomButton</include>
 			<control type="scrollbar" id="50060">
 				<left>1801</left>
 				<top>179</top>
