@@ -42,4 +42,12 @@
 		<onstart>ClearProperty(Justin.RuntimeShownFor,Home)</onstart>
 		<stop>String.IsEmpty(Window(Home).Property(Justin.RuntimeShownFor))</stop>
 	</timer>
+	<!-- Justin: auto-hide home elements after 15s idle on the main menu. Same mechanism and
+	     setting as the Back-to-hide option (Home.Hide): focus hidden control 64, any key returns. -->
+	<timer>
+		<name>justin_home_autohide</name>
+		<start>Skin.HasSetting(Home.Hide) + Window.IsActive(home) + Control.HasFocus(9000) + System.IdleTime(15) + !Player.HasMedia + !System.HasActiveModalDialog</start>
+		<onstart>SetFocus(64)</onstart>
+		<stop>!Control.HasFocus(9000)</stop>
+	</timer>
 </timers>
