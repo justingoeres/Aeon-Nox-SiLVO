@@ -29,31 +29,31 @@
 			<top>1012</top>
 			<visible>Control.IsVisible(500) + $EXP[Justin_PlayRandomHere]</visible>
 			<control type="button" id="5190">
-				<width>440</width>
+				<width>340</width>
 				<height>64</height>
 				<texturenofocus colordiffuse="88ffffff">colors/black.png</texturenofocus>
 				<texturefocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturefocus>
 				<font>font14_title</font>
-				<textcolor>white2</textcolor>
+				<textcolor>grey2</textcolor>
 				<focusedcolor>white</focusedcolor>
-				<align>center</align>
+				<align>left</align>
 				<aligny>center</aligny>
-				<textoffsetx>20</textoffsetx>
-				<label>     Play Random</label>
+				<textoffsetx>72</textoffsetx>
+				<label>Play Random</label>
 				<onup>500</onup>
 				<onclick>PlayMedia("plugin://plugin.video.justin.random/?path=%2FUsers%2Fparents%2FDocuments%2FKodi%20Media%2Fmovies%2FRandom%2F")</onclick>
 			</control>
 			<control type="image">
-				<left>56</left>
+				<left>24</left>
 				<top>14</top>
 				<width>36</width>
 				<height>36</height>
 				<texture>osd/buttons/play.png</texture>
-				<colordiffuse>white2</colordiffuse>
+				<colordiffuse>grey2</colordiffuse>
 				<visible>!Control.HasFocus(5190)</visible>
 			</control>
 			<control type="image">
-				<left>56</left>
+				<left>24</left>
 				<top>14</top>
 				<width>36</width>
 				<height>36</height>
