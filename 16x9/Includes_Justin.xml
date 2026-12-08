@@ -21,32 +21,44 @@
 		<ondown condition="!$EXP[Justin_PlayRandomHere]">500</ondown>
 	</include>
 	<include name="Justin_PlayRandomButton">
+		<!-- Sits in the gap between the wall (ends y~881) and the info strip (starts y=935),
+		     left-aligned with the first column. Coordinates are inside VideoIcons' top=-19 group. -->
 		<control type="group">
-			<left>1440</left>
-			<top>1012</top>
+			<left>120</left>
+			<top>903</top>
 			<visible>Control.IsVisible(500) + $EXP[Justin_PlayRandomHere]</visible>
 			<control type="button" id="5190">
-				<width>360</width>
-				<height>64</height>
+				<width>300</width>
+				<height>50</height>
 				<texturenofocus colordiffuse="88ffffff">colors/black.png</texturenofocus>
 				<texturefocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturefocus>
-				<font>font14_title</font>
-				<textcolor>grey</textcolor>
+				<font>font13_title</font>
+				<textcolor>white2</textcolor>
 				<focusedcolor>white</focusedcolor>
-				<align>center</align>
+				<align>left</align>
 				<aligny>center</aligny>
-				<textoffsetx>30</textoffsetx>
-				<label>     Play Random</label>
+				<textoffsetx>62</textoffsetx>
+				<label>Play Random</label>
 				<onup>500</onup>
 				<onclick>PlayMedia("plugin://plugin.video.justin.random/?path=%2FUsers%2Fparents%2FDocuments%2FKodi%20Media%2Fmovies%2FRandom%2F")</onclick>
 			</control>
 			<control type="image">
-				<left>56</left>
-				<top>14</top>
-				<width>36</width>
-				<height>36</height>
+				<left>22</left>
+				<top>10</top>
+				<width>30</width>
+				<height>30</height>
+				<texture>osd/buttons/play.png</texture>
+				<colordiffuse>white2</colordiffuse>
+				<visible>!Control.HasFocus(5190)</visible>
+			</control>
+			<control type="image">
+				<left>22</left>
+				<top>10</top>
+				<width>30</width>
+				<height>30</height>
 				<texture>osd/buttons/play.png</texture>
 				<colordiffuse>white</colordiffuse>
+				<visible>Control.HasFocus(5190)</visible>
 			</control>
 		</control>
 	</include>
