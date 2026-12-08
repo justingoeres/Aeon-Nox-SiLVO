@@ -3,7 +3,7 @@
 	Justin's playback toast: total runtime + finish time, shown for a few seconds whenever a
 	video starts or resumes, then fades out. Opens and closes itself through its <visible>
 	condition (same mechanism as custom_1134_PausedOverlay.xml); its lifetime is the
-	justin_runtime timer in Timers.xml. Folder scope: Justin_RuntimeToastScope in Custom_Justin.xml.
+	justin_runtime timer in Timers.xml. Folder scope: Justin_RuntimeToastScope in Includes_Justin.xml.
 -->
 <window id="1190" type="dialog">
 	<visible>Skin.TimerIsRunning(justin_runtime) + VideoPlayer.IsFullscreen + $EXP[Justin_RuntimeToastScope]</visible>

@@ -16,7 +16,7 @@
 	<include file="Includes_ViewSettings.xml" />
 	<include file="Includes_Views.xml" />
 	<include file="Includes_Widgets.xml" />
-	<include file="Custom_Justin.xml" />
+	<include file="Includes_Justin.xml" />
 	<include file="script-skinshortcuts-includes.xml" />
 	<include file="script-skinviewtypes-includes.xml" />
 	<include file="Variables.xml" />

@@ -30,10 +30,10 @@ can fix is *how big and how scattered* the fork is, and how it's installed.
 
 ### 1a. Shrink the patch to near-zero conflict surface
 
-- Create a new file, `16x9/Custom_Justin.xml`, holding parameterized includes such as
+- Create a new file, `16x9/Includes_Justin.xml`, holding parameterized includes such as
   `<include name="Justin_DurationBadge">` (params: border size, width) and the playback
   overlay in Objective 2.
-- Register it with **one line** in `16x9/Includes.xml` (`<include file="Custom_Justin.xml"/>`).
+- Register it with **one line** in `16x9/Includes.xml` (`<include file="Includes_Justin.xml"/>`).
 - Reduce `View_500_Icons.xml` to 3 one-line `<include content="Justin_DurationBadge">` calls,
   placed just before each layout's watched-overlay image.
 - Upstream reworks of View_500 then cost re-placing 3 lines, not re-porting 150. New files
@@ -128,7 +128,7 @@ can fix is *how big and how scattered* the fork is, and how it's installed.
 1. ✅ Backup at `~parents/kodi-backups/kodi-2026-12-07-pre-durable.tgz` (excludes Thumbnails, addon
    package cache, `.git`). Generated views file hidden with `git update-index --skip-worktree`
    in the parents checkout.
-2. ✅ 1a: badge moved to `Custom_Justin.xml`; `View_500_Icons.xml` = upstream + 2 include lines.
+2. ✅ 1a: badge moved to `Includes_Justin.xml`; `View_500_Icons.xml` = upstream + 2 include lines.
    Dropped a dead copy in the genres layout and a double-drawn filename bar on the focused
    tile (that bar is now lighter, as upstream intends). **Needs TV check.**
 3. ✅ Objective 2 built: `custom_1190_JustinRuntime.xml` + 2 timers in `Timers.xml` + scope
