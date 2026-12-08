@@ -69,7 +69,12 @@ Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo
   - `debug.screenshotpath` = `~parents/kodi-backups/shots/` (kept on purpose, decided 2026-12-08).
     Kodi ships it empty and opens a folder picker on the first screenshot. Setting it lets
     JSON-RPC `Input.ExecuteAction {"action":"screenshot"}` capture silently for verification.
-  - The web server is on, port 8080, **no authentication**.
+  - Web server on port 8080 with **authentication on** (2026-12-08). User `kodi`, password in
+    1Password (`Claude` vault, "Kodi web server (parents)"). The phone remote app uses the same login.
+  - Raw TCP JSON-RPC on port 9090 listens on localhost only and needs no login. Scripts on this
+    Mac use it: `printf '<json>' | nc -w 3 127.0.0.1 9090`.
+  - **Never change `services.webserver*` settings through port 8080.** Kodi restarts the web
+    server inside that request and crashes. Use port 9090, or the Settings screen.
 - **Generated file:** `16x9/script-skinviewtypes-includes.xml` is rewritten by
   script.skinvariables, and hidden with `git update-index --skip-worktree` in the live
   checkout. That flag is per-clone, so set it again after any fresh clone.
@@ -79,11 +84,11 @@ Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo
 - **Edit:** work in the dev clone, lint with `xmllint --noout`, commit.
 - **Deploy:** `~justin/Projects/kodi/bin/deploy.sh`.
   - It bundles only the commits the live checkout is missing (`live HEAD..branch`), fetches
-    them on `parents` over SSH, fast-forwards, and presses F5 over JSON-RPC.
+    them on `parents` over SSH, fast-forwards, and presses F5 over JSON-RPC (port 9090).
   - It works without GitHub, so it's fine over SSH where the keychain is locked.
   - Never bundle the full branch. It's about 900 MB of history; on 2026-12-08 that bloated the
     live clone to 7.7 GB and filled the disk.
-- **Verify without looking at the screen:**
+- **Verify without looking at the screen** (all JSON-RPC via port 9090):
   - Move focus with JSON-RPC `Input.Down` / `Input.Up`.
   - Check `System.CurrentControlId` via `XBMC.GetInfoLabels`.
   - Capture with `Input.ExecuteAction {"action":"screenshot"}`, which writes to
@@ -94,22 +99,20 @@ Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo
 
 ## Open items
 
-1. **Web server authentication.** Turn it on, and keep the credentials in 1Password for
-   `deploy.sh` and the JSON-RPC calls.
-2. **1b: give the fork its own add-on id** (`skin.aeon.nox.silvo.justin`).
+1. **1b: give the fork its own add-on id** (`skin.aeon.nox.silvo.justin`).
    - **Today:** the fork reuses upstream's id with a fake higher version (`9.99.4`). That
      only works because `Addons33.db.update_rules` pins `skin.aeon.nox.silvo` against
      auto-update. If the pin is cleared, the repo's 10.0.x install wins and every
      customization disappears.
    - **Migration:** copy the skin's `settings.xml` and the skinshortcuts `.properties` to the
      new id, then restart Kodi.
-3. **1c: Kodi 22 upgrade.**
+2. **1c: Kodi 22 upgrade.**
    - **Trigger:** when Piers goes final, `brew upgrade --cask kodi`.
    - **Port:** branch from the skin's `v11.0.0` tag and cherry-pick the `justin/omega-durable`
      commits. Conflicts can only occur in the upstream files listed above.
-4. **SSH key.** Remove `justin`'s key from `~parents/.ssh/authorized_keys` when the skin work
+3. **SSH key.** Remove `justin`'s key from `~parents/.ssh/authorized_keys` when the skin work
    is done.
-5. **Merge.** Merging `justin/omega-durable` into `justin/omega` is Justin's call.
+4. **Merge.** Merging `justin/omega-durable` into `justin/omega` is Justin's call.
 
 ## Decisions
 
