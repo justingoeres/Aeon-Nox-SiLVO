@@ -12,10 +12,11 @@
 	<expression name="Justin_RuntimeToastScope">String.Contains(Player.FolderPath,/Documents/Kodi Media/) | String.StartsWith(Player.FilenameAndPath,plugin://plugin.video.justin.random/)</expression>
 
 	<!--
-		Play Random button under the Video Wall (View_500), shown only in the folder below.
+		Play Random button under the Video Wall (View_500), shown only in the folder below
+		while a folder tile is selected.
 		Press down from the bottom row to reach it. Plays via plugin.video.justin.random (separate add-on).
 	-->
-	<expression name="Justin_PlayRandomHere">String.IsEqual(Container.FolderPath,/Users/parents/Documents/Kodi Media/movies/)</expression>
+	<expression name="Justin_PlayRandomHere">String.IsEqual(Container.FolderPath,/Users/parents/Documents/Kodi Media/movies/) + Container(500).ListItem.IsFolder + !Container(500).ListItem.IsParentFolder</expression>
 	<include name="Justin_PlayRandomDown">
 		<ondown condition="$EXP[Justin_PlayRandomHere]">5190</ondown>
 		<ondown condition="!$EXP[Justin_PlayRandomHere]">500</ondown>
