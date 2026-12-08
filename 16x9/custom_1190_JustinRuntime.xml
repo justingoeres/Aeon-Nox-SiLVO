@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Justin's playback toast: total runtime + finish time, shown for a few seconds whenever a
+	video starts or resumes, then fades out. Opens and closes itself through its <visible>
+	condition (same mechanism as custom_1134_PausedOverlay.xml); its lifetime is the
+	justin_runtime timer in Timers.xml. Folder scope: Justin_RuntimeToastScope in Includes_Justin.xml.
+-->
+<window id="1190" type="dialog">
+	<visible>Skin.TimerIsRunning(justin_runtime) + VideoPlayer.IsFullscreen + $EXP[Justin_RuntimeToastScope]</visible>
+	<controls>
+		<!-- Top banner mirroring the bottom pause/seek bar (DefaultSeekbar in Includes.xml):
+		     same bottombar.png flipped, same font14_title + shadow. -->
+		<control type="group">
+			<animation type="WindowOpen" reversible="false">
+				<effect type="slide" start="0,-100" end="0,0" time="350" tween="cubic" easing="out" />
+				<effect type="fade" start="0" end="100" time="350" />
+			</animation>
+			<animation type="WindowClose" reversible="false">
+				<effect type="fade" start="100" end="0" time="900" tween="sine" easing="in" />
+			</animation>
+			<!-- 160px texture, 130 visible: solid 0-98 behind the text, soft 32px edge below. -->
+			<control type="image">
+				<top>-30</top>
+				<width>100%</width>
+				<height>160</height>
+				<texture border="1,32,1,1" flipy="true">bottombar.png</texture>
+			</control>
+			<!-- Captions grey, values in the theme color (same var as the home screen clock). -->
+			<control type="grouplist">
+				<left>45</left>
+				<width>900</width>
+				<height>90</height>
+				<orientation>horizontal</orientation>
+				<itemgap>14</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="label">
+					<width>auto</width>
+					<height>90</height>
+					<font>font16_title</font>
+					<textcolor>grey</textcolor>
+					<shadowcolor>shadow</shadowcolor>
+					<label>Length</label>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>90</height>
+					<font>font16_title</font>
+					<textcolor>$VAR[ThemeHomeLabelColor]</textcolor>
+					<shadowcolor>shadow</shadowcolor>
+					<label>$INFO[Player.Duration]</label>
+				</control>
+			</control>
+			<control type="grouplist">
+				<left>975</left>
+				<width>900</width>
+				<height>90</height>
+				<orientation>horizontal</orientation>
+				<align>right</align>
+				<itemgap>14</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<visible>!String.IsEmpty(Player.FinishTime)</visible>
+				<control type="label">
+					<width>auto</width>
+					<height>90</height>
+					<font>font16_title</font>
+					<textcolor>grey</textcolor>
+					<shadowcolor>shadow</shadowcolor>
+					<label>$LOCALIZE[31393]</label>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>90</height>
+					<font>font16_title</font>
+					<textcolor>$VAR[ThemeHomeLabelColor]</textcolor>
+					<shadowcolor>shadow</shadowcolor>
+					<label>$INFO[Player.FinishTime]</label>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

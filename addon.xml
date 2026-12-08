@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.aeon.nox.silvo" version="9.99.3" name="Aeon Nox: SiLVO (Justin)" provider-name="justingoeres">
+<addon id="skin.aeon.nox.silvo" version="99.0.0" name="Aeon Nox: SiLVO (Justin)" provider-name="justingoeres">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 		<import addon="script.skinshortcuts" version="2.0.1" />
@@ -99,6 +99,6 @@
 			<screenshot>resources/screenshots/screenshot-11.jpg</screenshot>
 			<screenshot>resources/screenshots/screenshot-12.jpg</screenshot>
 		</assets>
-		<news>[I][COLOR FFFF9800]v10.0.2[/COLOR][/I][CR]Forked from Aeon-Nox-SiLVO-10.0.2[CR]- Add overlays for duration in VideoWall view</news>
+		<news>[I][COLOR FFFF9800]v10.0.2[/COLOR][/I][CR]Forked from Aeon-Nox-SiLVO-10.0.2[CR]- Add overlays for duration in VideoWall view[CR]9.99.4: badge moved to Includes_Justin.xml, playback runtime toast[CR]99.0.0: version pinned far above upstream so the official repo never offers an update over this fork</news>
 	</extension>
 </addon>
