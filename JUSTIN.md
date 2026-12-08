@@ -1,7 +1,8 @@
 # Justin's Aeon Nox: SiLVO fork
 
 Where this runs: Kodi 21.3 (Omega) on this Mac, run from the macOS user `parents` (no TV;
-it is a desktop app). Kodi profile "parents" (autologin). Kodi often runs windowed, so
+it is a desktop app). Kodi profile "parents", chosen at the
+Kodi login screen (not autologin; `userdata/profiles/parents/`). Kodi often runs windowed, so
 layouts are judged at window size.
 
 Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo-justin/`, a slim
