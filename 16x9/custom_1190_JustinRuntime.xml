@@ -8,39 +8,44 @@
 <window id="1190" type="dialog">
 	<visible>Skin.TimerIsRunning(justin_runtime) + VideoPlayer.IsFullscreen + $EXP[Justin_RuntimeToastScope]</visible>
 	<controls>
+		<!-- Top banner mirroring the bottom pause/seek bar (DefaultSeekbar in Includes.xml):
+		     same bottombar.png flipped, same font14_title + shadow. -->
 		<control type="group">
-			<left>60</left>
-			<top>50</top>
 			<animation type="WindowOpen" reversible="false">
-				<effect type="fade" start="0" end="100" time="400" tween="sine" easing="out" />
-				<effect type="slide" start="0,-20" end="0,0" time="400" tween="cubic" easing="out" />
+				<effect type="slide" start="0,-100" end="0,0" time="350" tween="cubic" easing="out" />
+				<effect type="fade" start="0" end="100" time="350" />
 			</animation>
 			<animation type="WindowClose" reversible="false">
 				<effect type="fade" start="100" end="0" time="900" tween="sine" easing="in" />
 			</animation>
 			<control type="image">
-				<width>620</width>
-				<height>130</height>
-				<texture border="2">colors/black.png</texture>
-				<colordiffuse>aaffffff</colordiffuse>
+				<top>-60</top>
+				<width>100%</width>
+				<height>160</height>
+				<texture border="1,32,1,1" flipy="true">bottombar.png</texture>
 			</control>
 			<control type="label">
-				<left>25</left>
-				<top>10</top>
-				<width>570</width>
-				<height>65</height>
-				<font>font35_title</font>
-				<textcolor>white</textcolor>
-				<label>$INFO[Player.Duration]</label>
+				<left>30</left>
+				<width>900</width>
+				<height>68</height>
+				<font>font14_title</font>
+				<textoffsetx>15</textoffsetx>
+				<aligny>center</aligny>
+				<textcolor>grey</textcolor>
+				<shadowcolor>shadow</shadowcolor>
+				<label>Length  [COLOR white]$INFO[Player.Duration][/COLOR]</label>
 			</control>
 			<control type="label">
-				<left>25</left>
-				<top>75</top>
-				<width>570</width>
-				<height>40</height>
-				<font>font15</font>
-				<textcolor>grey2</textcolor>
-				<label>$INFO[Player.FinishTime,$LOCALIZE[31393]: ]</label>
+				<left>990</left>
+				<width>900</width>
+				<height>68</height>
+				<font>font14_title</font>
+				<textoffsetx>15</textoffsetx>
+				<align>right</align>
+				<aligny>center</aligny>
+				<textcolor>grey</textcolor>
+				<shadowcolor>shadow</shadowcolor>
+				<label>$INFO[Player.FinishTime,$LOCALIZE[31393]  [COLOR white],[/COLOR]]</label>
 			</control>
 		</control>
 	</controls>
