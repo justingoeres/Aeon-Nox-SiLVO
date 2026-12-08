@@ -35,37 +35,37 @@ Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo
 ### Notes on the features
 
 - **Banner:** a full-width top bar (the flipped `bottombar.png`, `font16_title`, theme-colored
-  times). It shows for 6s whenever a video from `/Documents/Kodi Media/` (or from the Play
-  Random add-on) starts or resumes.
+  times). It shows for 6s whenever a video from `/Documents/Kodi Media/` starts or resumes
+  (Play Random included, since it plays the real file).
   - Skin timers re-check their start condition every frame, so the window property
     `Justin.RuntimeShownFor` latches the banner to once per file. A second timer clears it
     when playback stops.
 - **Auto-hide** reuses upstream's "Hide Main Menu elements when pressing back" setting
   (`Home.Hide`): Back hides the menu, 10s of idle hides it, any key or mouse move brings it back.
 - **Play Random button:** only shows in `Kodi Media/movies/` while a folder tile is selected.
-  Down from the bottom row reaches it.
+  Down from the bottom row reaches it. It always plays from `movies/Random/`, whichever
+  folder is selected.
 
-## Outside this repo (not versioned here)
+## Outside this repo
 
-- **Play Random add-on:** `plugin.video.justin.random`.
-  - Source: `~justin/Projects/kodi/plugin.video.justin.random` (in the private repo `justingoeres/kodi`, with `bin/deploy.sh`).
-  - Installed: `addons/plugin.video.justin.random`.
-  - Called as `plugin://plugin.video.justin.random/?path=<url-encoded folder>`.
-  - Prefers Kodi-unwatched files, plus its own history in
-    `addon_data/plugin.video.justin.random/history.json`. Plays through a plugin URL are
-    recorded against the plugin URL, not the file.
-- **Main menu "RANDOM" item:** skinshortcuts data in
-  `userdata/profiles/parents/addon_data/script.skinshortcuts/`.
-  - `mainmenu.DATA.xml`: the item, `PlayMedia(plugin://…Random%2F)`.
-  - `skin.aeon.nox.silvo.properties`: the background (labelID `random`, same folder as
-    SEXYTIMES).
-  - Both are keyed by skin id (`skin.aeon.nox.silvo`), so keep that id.
-- **Keymap:** `userdata/keymaps/global.xml`.
-  - `\` toggles fullscreen.
-  - **F5** = `ReloadSkin()`.
-  - **F6** = `UpdateLocalAddons`.
-- **Kodi settings changed:**
-  - Skin setting `Home.Hide` = on.
+Everything below is in the private repo `justingoeres/kodi` (`~justin/Projects/kodi`), which
+holds this skin clone as an ignored `skin/` folder.
+
+- **Play Random add-on:** `plugin.video.justin.random/` there; installed as a plain copy in
+  `addons/plugin.video.justin.random` (not git). `bin/deploy.sh` ships it with the skin.
+  - Called as `RunPlugin(plugin://plugin.video.justin.random/?path=<url-encoded folder>)`.
+  - Picks randomly among the folder's unwatched videos, or among all if every one is watched.
+  - Hands the real file to Kodi's player, so Kodi marks it watched and stores resume points
+    as if it were clicked. (Before 1.1.0 it returned the file via `setResolvedUrl` from a
+    `PlayMedia(plugin://…)` call, and Kodi credited those plays to nothing.)
+- **Config files** in `config/`, mirroring `userdata/`; sync with `bin/kodi-config.sh pull|push`:
+  - `keymaps/global.xml`: `\` fullscreen, **F5** = `ReloadSkin()`, **F6** = `UpdateLocalAddons`.
+  - `profiles/parents/addon_data/script.skinshortcuts/`: the main menu, including the RANDOM
+    item (`RunPlugin(plugin://…Random%2F)` in `mainmenu.DATA.xml`, background in
+    `skin.aeon.nox.silvo.properties`). Keyed by skin id `skin.aeon.nox.silvo`, so keep that id.
+  - `profiles/parents/addon_data/skin.aeon.nox.silvo/settings.xml`: skin settings, e.g.
+    `Home.Hide` = on.
+- **Kodi-wide settings** (in `guisettings.xml`, listed in `config/README.md` rather than mirrored):
   - `debug.screenshotpath` = `~parents/kodi-backups/shots/` (kept on purpose, decided 2026-12-08).
     Kodi ships it empty and opens a folder picker on the first screenshot. Setting it lets
     JSON-RPC `Input.ExecuteAction {"action":"screenshot"}` capture silently for verification.
@@ -93,13 +93,18 @@ Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo
   - Check `System.CurrentControlId` via `XBMC.GetInfoLabels`.
   - Capture with `Input.ExecuteAction {"action":"screenshot"}`, which writes to
     `~parents/kodi-backups/shots/`.
-- **Add-on changes:** rsync into `addons/`, press F6, then `Addons.SetAddonEnabled` if the
-  add-on is new.
+- **Add-on changes:** `deploy.sh` copies the add-on when it changed and presses F6. If Kodi
+  shows it disabled afterwards, re-enable with `Addons.SetAddonEnabled`.
+- **Config changes** (menu, keymap, skin settings): edit in Kodi, then `bin/kodi-config.sh pull`
+  and commit; or edit `config/` and `push`.
 - **Rollback:** in the live checkout, `git checkout d8ee8323` (the pre-2026-12-08 fork; `e71a06644^1`), then F5.
   Return with `git switch justin/omega`.
 
 ## Open items
 
+- **Future enhancement:** make the Play Random button play from the *selected* folder
+  instead of always `movies/Random/` (pass `$INFO[Container(500).ListItem.FolderPath]`,
+  URL-encoded, as `?path=`). Not needed today.
 1. **1c: Kodi 22 upgrade.**
    - **Trigger:** when Piers goes final, `brew upgrade --cask kodi`.
    - **Port:** branch from the skin's `v11.0.0` tag and cherry-pick the `d8ee8323..justin/omega` (non-merge)
