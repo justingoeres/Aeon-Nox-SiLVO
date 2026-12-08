@@ -1,6 +1,8 @@
 # Justin's Aeon Nox: SiLVO fork
 
-Where this runs: macOS user `parents`, Kodi 21.3 (Omega), Kodi profile "parents" (autologin).
+Where this runs: Kodi 21.3 (Omega) on this Mac, run from the macOS user `parents` (no TV;
+it is a desktop app). Kodi profile "parents" (autologin). Kodi often runs windowed, so
+layouts are judged at window size.
 
 Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo-justin/`, a slim
 (blobless, single-branch) clone of `justingoeres/Aeon-Nox-SiLVO`, branch `justin/omega-durable`.
@@ -78,7 +80,7 @@ Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo
   - It works without GitHub, so it's fine over SSH where the keychain is locked.
   - Never bundle the full branch. It's about 900 MB of history; on 2026-12-08 that bloated the
     live clone to 7.7 GB and filled the disk.
-- **Verify without eyes on the TV:**
+- **Verify without looking at the screen:**
   - Move focus with JSON-RPC `Input.Down` / `Input.Up`.
   - Check `System.CurrentControlId` via `XBMC.GetInfoLabels`.
   - Capture with `Input.ExecuteAction {"action":"screenshot"}`, which writes to
