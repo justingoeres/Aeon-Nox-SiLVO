@@ -6,6 +6,12 @@
 -->
 <includes>
 	<!--
+		Which playback gets the runtime toast (custom_1190_JustinRuntime.xml).
+		Matches the "Kodi Media" source; widen or narrow by editing this one line.
+	-->
+	<expression name="Justin_RuntimeToastScope">String.Contains(Player.FolderPath,/Documents/Kodi Media/)</expression>
+
+	<!--
 		Duration badge for the Icons/Video Wall view (View_500): a translucent bar across the
 		top of a file tile showing its length. Hidden on folders.
 		Include it just before the layout's $VAR[OverlayVar] image so the watched icon stays on top.

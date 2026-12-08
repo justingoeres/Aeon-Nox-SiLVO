@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Justin's playback toast: total runtime + finish time, shown for a few seconds whenever a
+	video starts or resumes, then fades out. Opens and closes itself through its <visible>
+	condition (same mechanism as custom_1134_PausedOverlay.xml); its lifetime is the
+	justin_runtime timer in Timers.xml. Folder scope: Justin_RuntimeToastScope in Custom_Justin.xml.
+-->
+<window id="1190" type="dialog">
+	<visible>Skin.TimerIsRunning(justin_runtime) + VideoPlayer.IsFullscreen + $EXP[Justin_RuntimeToastScope]</visible>
+	<controls>
+		<control type="group">
+			<left>60</left>
+			<top>50</top>
+			<animation type="WindowOpen" reversible="false">
+				<effect type="fade" start="0" end="100" time="400" tween="sine" easing="out" />
+				<effect type="slide" start="0,-20" end="0,0" time="400" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowClose" reversible="false">
+				<effect type="fade" start="100" end="0" time="900" tween="sine" easing="in" />
+			</animation>
+			<control type="image">
+				<width>620</width>
+				<height>130</height>
+				<texture border="2">colors/black.png</texture>
+				<colordiffuse>aaffffff</colordiffuse>
+			</control>
+			<control type="label">
+				<left>25</left>
+				<top>10</top>
+				<width>570</width>
+				<height>65</height>
+				<font>font35_title</font>
+				<textcolor>white</textcolor>
+				<label>$INFO[Player.Duration]</label>
+			</control>
+			<control type="label">
+				<left>25</left>
+				<top>75</top>
+				<width>570</width>
+				<height>40</height>
+				<font>font15</font>
+				<textcolor>grey2</textcolor>
+				<label>$INFO[Player.FinishTime,$LOCALIZE[31393]: ]</label>
+			</control>
+		</control>
+	</controls>
+</window>

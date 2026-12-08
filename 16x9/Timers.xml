@@ -28,4 +28,18 @@
 		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(askdefaultbackground),3)</stop>
 		<onstop>ActivateWindow(1126)</onstop>
 	</timer>
+	<!-- Justin: playback runtime toast (custom_1190_JustinRuntime.xml). Start conditions are
+	     level-checked every frame, so Justin.RuntimeShownFor latches the toast to once per file. -->
+	<timer>
+		<name>justin_runtime</name>
+		<start>Player.HasVideo + VideoPlayer.IsFullscreen + !String.IsEqual(Window(Home).Property(Justin.RuntimeShownFor),Player.FilenameAndPath)</start>
+		<onstart>SetProperty(Justin.RuntimeShownFor,"$INFO[Player.FilenameAndPath]",Home)</onstart>
+		<stop>!Player.HasVideo | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(justin_runtime),6)</stop>
+	</timer>
+	<timer>
+		<name>justin_runtime_rearm</name>
+		<start>!Player.HasVideo + !String.IsEmpty(Window(Home).Property(Justin.RuntimeShownFor))</start>
+		<onstart>ClearProperty(Justin.RuntimeShownFor,Home)</onstart>
+		<stop>String.IsEmpty(Window(Home).Property(Justin.RuntimeShownFor))</stop>
+	</timer>
 </timers>
