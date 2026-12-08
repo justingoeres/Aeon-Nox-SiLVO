@@ -9,7 +9,7 @@
 		Which playback gets the runtime toast (custom_1190_JustinRuntime.xml).
 		Matches the "Kodi Media" source; widen or narrow by editing this one line.
 	-->
-	<expression name="Justin_RuntimeToastScope">String.Contains(Player.FolderPath,/Documents/Kodi Media/) | String.StartsWith(Player.FilenameAndPath,plugin://plugin.video.justin.random/)</expression>
+	<expression name="Justin_RuntimeToastScope">String.Contains(Player.FolderPath,/Documents/Kodi Media/)</expression>
 
 	<!--
 		Play Random button under the Video Wall (View_500), shown only in the folder below
@@ -42,7 +42,7 @@
 				<textoffsetx>72</textoffsetx>
 				<label>Play Random</label>
 				<onup>500</onup>
-				<onclick>PlayMedia("plugin://plugin.video.justin.random/?path=%2FUsers%2Fparents%2FDocuments%2FKodi%20Media%2Fmovies%2FRandom%2F")</onclick>
+				<onclick>RunPlugin("plugin://plugin.video.justin.random/?path=%2FUsers%2Fparents%2FDocuments%2FKodi%20Media%2Fmovies%2FRandom%2F")</onclick>
 			</control>
 			<control type="image">
 				<left>24</left>
