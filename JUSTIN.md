@@ -70,7 +70,7 @@ Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo
     Kodi ships it empty and opens a folder picker on the first screenshot. Setting it lets
     JSON-RPC `Input.ExecuteAction {"action":"screenshot"}` capture silently for verification.
   - Web server on port 8080 with **authentication on** (2026-12-08). User `kodi`, password in
-    1Password (`Claude` vault, "Kodi web server (parents)"). The phone remote app uses the same login.
+    1Password (`Claude` vault, "Kodi web server (parents)"). No phone app uses this Kodi; the phone remote is for the separate media-center Kodi.
   - Raw TCP JSON-RPC on port 9090 listens on localhost only and needs no login. Scripts on this
     Mac use it: `printf '<json>' | nc -w 3 127.0.0.1 9090`.
   - **Never change `services.webserver*` settings through port 8080.** Kodi restarts the web
