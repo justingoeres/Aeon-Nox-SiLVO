@@ -94,27 +94,22 @@ Live skin: `~parents/Library/Application Support/Kodi/addons/skin.aeon.nox.silvo
 
 ## Open items
 
-1. **Cleanup, once happy:**
-   - `~parents/kodi-backups/skin.aeon.nox.silvo-justin.full-2026-12-07` (~975 MB).
-   - `kodi-2026-12-07-pre-durable.tgz` (685 MB, the pre-change rollback point).
-   - `addons/skin.aeon.nox.silvo copy` (8.1.0) and `addons/skin.aeon.nox.silvo` (stock 9.1.3).
-   - The `.bak` files in `kodi-backups/`.
-2. **Web server authentication.** Turn it on, and keep the credentials in 1Password for
+1. **Web server authentication.** Turn it on, and keep the credentials in 1Password for
    `deploy.sh` and the JSON-RPC calls.
-3. **1b: give the fork its own add-on id** (`skin.aeon.nox.silvo.justin`).
+2. **1b: give the fork its own add-on id** (`skin.aeon.nox.silvo.justin`).
    - **Today:** the fork reuses upstream's id with a fake higher version (`9.99.4`). That
      only works because `Addons33.db.update_rules` pins `skin.aeon.nox.silvo` against
      auto-update. If the pin is cleared, the repo's 10.0.x install wins and every
      customization disappears.
    - **Migration:** copy the skin's `settings.xml` and the skinshortcuts `.properties` to the
      new id, then restart Kodi.
-4. **1c: Kodi 22 upgrade.**
+3. **1c: Kodi 22 upgrade.**
    - **Trigger:** when Piers goes final, `brew upgrade --cask kodi`.
    - **Port:** branch from the skin's `v11.0.0` tag and cherry-pick the `justin/omega-durable`
      commits. Conflicts can only occur in the upstream files listed above.
-5. **SSH key.** Remove `justin`'s key from `~parents/.ssh/authorized_keys` when the skin work
+4. **SSH key.** Remove `justin`'s key from `~parents/.ssh/authorized_keys` when the skin work
    is done.
-6. **Merge.** Merging `justin/omega-durable` into `justin/omega` is Justin's call.
+5. **Merge.** Merging `justin/omega-durable` into `justin/omega` is Justin's call.
 
 ## Decisions
 
