@@ -125,11 +125,17 @@ can fix is *how big and how scattered* the fork is, and how it's installed.
 
 ## Execution order
 
-1. Clean the working tree (generated file), and back up `addons/` and `addon_data/`.
-2. 1a refactor on the current base (`v10.0.2`). Verify the grid looks identical.
-3. 1b id rename + settings migration. Verify settings and menus survive.
-4. Objective 2 dialog + timer. Tune it on the TV.
-5. 1c script: rebase onto `v10.0.3` with it as the first real exercise.
+1. ✅ Backup at `~parents/kodi-backups/kodi-2026-12-07-pre-durable.tgz` (excludes Thumbnails, addon
+   package cache, `.git`). Generated views file hidden with `git update-index --skip-worktree`
+   in the parents checkout.
+2. ✅ 1a: badge moved to `Custom_Justin.xml`; `View_500_Icons.xml` = upstream + 2 include lines.
+   Dropped a dead copy in the genres layout and a double-drawn filename bar on the focused
+   tile (that bar is now lighter, as upstream intends). **Needs TV check.**
+3. ✅ Objective 2 built: `custom_1190_JustinRuntime.xml` + 2 timers in `Timers.xml` + scope
+   expression. **Needs TV check:** shows on start and resume, once per file, top-left, fades
+   after 6s. Only for files under `/Documents/Kodi Media/`.
+4. ⏳ 1b id rename + settings migration. Verify settings and menus survive.
+5. ⏳ 1c script, first real use = port to skin v11 when Kodi 22 Piers is final.
 
 Steps 2–4 need eyes on screen. Run Claude in the `parents` session (or keep SSH and have
 Justin look at the TV) and reload with `ReloadSkin()` after each edit. Kodi must be closed
